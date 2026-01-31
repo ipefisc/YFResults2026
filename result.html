@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISC-Open Youth Fest 2025–2026 | Results</title>
+
+  <style>
+    :root{
+      --bg1:#040a18;
+      --bg2:#071a35;
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --border: rgba(255,255,255,0.18);
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.10);
+      --accent:#ffd400;
+      --accent2:#1fd0ff;
+      --shadow: 0 12px 28px rgba(0,0,0,0.28);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(31,208,255,0.18), transparent 60%),
+        radial-gradient(1000px 700px at 90% 10%, rgba(255,212,0,0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 55%, #051027);
+      line-height:1.4;
+    }
+
+    .container{ max-width:var(--max); margin:0 auto; padding:0 16px; }
+    .section{ padding: 22px 0; }
+    .spacer{ height:14px; }
+
+    /* Header */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(4,10,24,0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; gap:12px;
+      padding: 10px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 210px;
+    }
+    .badge{
+      width:38px; height:38px; border-radius:12px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(255,212,0,0.95), rgba(31,208,255,0.85));
+      color:#021027; font-weight:900;
+      box-shadow: var(--shadow);
+      flex:0 0 auto;
+    }
+    .brand h1{ font-size:14px; margin:0; line-height:1.15; }
+    .brand .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      flex:1;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      text-decoration:none;
+      font-weight:800;
+      font-size:13px;
+      transition: transform 0.08s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{ background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.28); }
+    .btn:active{ transform: translateY(1px); }
+
+    .updated{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.85);
+      font-weight:750;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:99px;
+      background: rgba(31,208,255,0.85);
+      box-shadow: 0 0 0 4px rgba(31,208,255,0.12);
+    }
+
+    /* CSS-only dropdown */
+    details.menu{ position:relative; }
+    details.menu > summary{ list-style:none; cursor:pointer; }
+    details.menu > summary::-webkit-details-marker{ display:none; }
+
+    .dropdown{
+      position:absolute;
+      right:0;
+      top: calc(100% + 8px);
+      width: min(340px, 90vw);
+      background: rgba(6,20,42,0.96);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .dropdown a{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 14px;
+      text-decoration:none;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-weight:800;
+      font-size:13px;
+    }
+    .dropdown a small{ color: var(--muted); font-weight:650; }
+    .dropdown a:hover{ background: rgba(255,255,255,0.06); }
+    .dropdown a:last-child{ border-bottom:none; }
+
+    /* Banner */
+    .banner{
+      margin-top: 14px;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      box-shadow: var(--shadow);
+    }
+    .banner .media{
+      aspect-ratio: 21 / 6;
+      background: #0b1b36;
+      position:relative;
+    }
+    .banner img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .banner .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.10) 55%, rgba(0,0,0,0.35));
+    }
+    .banner .content{
+      position:absolute; left:14px; right:14px; bottom:14px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      align-items:flex-end;
+    }
+    .banner .title{
+      max-width: 70ch;
+    }
+    .banner h2{ margin:0; font-size:18px; }
+    .banner p{ margin:6px 0 0; color: var(--muted); font-weight:650; font-size:13px; }
+    .tagline{
+      display:flex; gap:8px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .chip{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      font-size: 12px;
+      font-weight:850;
+      color: rgba(255,255,255,0.90);
+      white-space:nowrap;
+    }
+
+    /* Section Head */
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin: 8px 0 12px;
+    }
+    .section-head h3{ margin:0; font-size: 18px; }
+    .section-head p{ margin:6px 0 0; color:var(--muted); font-size: 13px; font-weight:650; }
+
+    /* Result blocks */
+    .result-wrap{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.05);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .result-top{
+      padding: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight:750;
+    }
+    .pill{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.88);
+    }
+
+    .cat-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .place{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      padding: 12px;
+      min-height: 112px;
+      position:relative;
+    }
+    .place h4{
+      margin:0 0 6px;
+      font-size: 13px;
+      letter-spacing:0.2px;
+    }
+    .place .name{
+      font-size: 16px;
+      font-weight: 900;
+      margin:0 0 6px;
+    }
+    .place .details{
+      margin:0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .place.winner{
+      border-color: rgba(255,212,0,0.35);
+      background: linear-gradient(180deg, rgba(255,212,0,0.12), rgba(255,255,255,0.04));
+    }
+    .place.winner::after{
+      content:"🏆";
+      position:absolute; right:12px; top:12px;
+      font-size:18px;
+      opacity:0.9;
+    }
+
+    /* When jumped via anchor */
+    .anchor-target:target{
+      outline: 3px solid rgba(31,208,255,0.35);
+      outline-offset: 6px;
+      border-radius: 20px;
+    }
+
+    /* Category mini-nav inside each event */
+    .event-nav{
+      padding: 12px 14px 0;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .event-nav a{
+      text-decoration:none;
+      color: rgba(255,255,255,0.88);
+      font-weight:850;
+      font-size:12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+    }
+    .event-nav a:hover{ background: rgba(255,255,255,0.09); }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .cat-grid{ grid-template-columns: 1fr; }
+      .nav{ justify-content:flex-start; }
+      .brand{ min-width:auto; }
+    }
+    @media (max-width: 520px){
+      .btn{ padding: 10px 10px; font-size: 12px; }
+      .banner .media{ aspect-ratio: 4 / 3; }
+      .banner h2{ font-size:16px; }
+    }
+
+    footer{
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    code{ color: rgba(255,255,255,0.85); }
+  </style>
+</head>
+
+<body>
+  <div id="top"></div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="badge">ISC</div>
+          <div>
+            <h1>ISC-Open Youth Fest</h1>
+            <div class="sub">Results • 2025–2026</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a class="btn" href="#top">Home ↑</a>
+
+          <details class="menu">
+            <summary class="btn" aria-haspopup="menu">Events ▾</summary>
+            <div class="dropdown" role="menu">
+              <a href="#event-bharatanatyam">Bharatanatyam <small>Dance</small></a>
+              <a href="#event-cinematic">Cinematic Dance (Individual) <small>Dance</small></a>
+              <a href="#event-lightmusic">Light Music (Individual) <small>Vocal</small></a>
+              <a href="#event-filmsong">Film Song with Karaoke <small>Vocal</small></a>
+              <a href="#event-keyboard">Electronic Keyboard <small>Instrument</small></a>
+              <a href="#event-fancydress">Fancy Dress <small>Acting</small></a>
+              <a href="#event-painting">Painting <small>Art</small></a>
+            </div>
+          </details>
+
+          <!-- Update this text whenever you publish -->
+          <div class="updated" title="Last updated timestamp">
+            <span class="dot"></span>
+            Last Updated: <strong>01-Feb-2026 10:30 AM</strong>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="section">
+    <div class="container">
+      <div class="banner" aria-label="Results banner">
+        <div class="media">
+          <!-- Put banner.jpg in the same folder as this HTML -->
+          <img src="banner.jpg" alt="ISC-Open Youth Fest Results Banner" />
+          <div class="overlay"></div>
+          <div class="content">
+            <div class="title">
+              <h2>Results Publishing Page</h2>
+              <p>Select <strong>Events</strong> from the menu to jump to any event. Update names as winners are finalized.</p>
+            </div>
+            <div class="tagline">
+              <span class="chip">Winner 🏆</span>
+              <span class="chip">1st Runner-up</span>
+              <span class="chip">2nd Runner-up</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       EVENT: BHARATANATYAM
+  ========================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3 id="event-bharatanatyam" class="anchor-target">Bharatanatyam</h3>
+          <p>Choose a category below (Junior / Senior / Super Senior).</p>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="event-nav">
+        <a href="#bharatanatyam-junior">Junior</a>
+        <a href="#bharatanatyam-senior">Senior</a>
+        <a href="#bharatanatyam-super">Super Senior</a>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Junior -->
+      <div id="bharatanatyam-junior" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div>
+            <strong>Bharatanatyam • Junior</strong>
+            <div class="meta">
+              <span class="pill">Age: 9–12</span>
+              <span class="pill">Category: Junior</span>
+            </div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: BT-JR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Senior -->
+      <div id="bharatanatyam-senior" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div>
+            <strong>Bharatanatyam • Senior</strong>
+            <div class="meta">
+              <span class="pill">Age: 12–15</span>
+              <span class="pill">Category: Senior</span>
+            </div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: BT-SR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Super Senior -->
+      <div id="bharatanatyam-super" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div>
+            <strong>Bharatanatyam • Super Senior</strong>
+            <div class="meta">
+              <span class="pill">Age: 15–18</span>
+              <span class="pill">Category: Super Senior</span>
+            </div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: BT-SSR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[School / Notes]</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       EVENT: CINEMATIC DANCE (INDIVIDUAL)
+  ========================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3 id="event-cinematic" class="anchor-target">Cinematic Dance (Individual)</h3>
+          <p>Fill winners and runner-ups for each category.</p>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="event-nav">
+        <a href="#cinematic-junior">Junior</a>
+        <a href="#cinematic-senior">Senior</a>
+        <a href="#cinematic-super">Super Senior</a>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="cinematic-junior" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div><strong>Cinematic Dance (Ind.) • Junior</strong>
+            <div class="meta"><span class="pill">Category: Junior</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: CDI-JR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="cinematic-senior" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div><strong>Cinematic Dance (Ind.) • Senior</strong>
+            <div class="meta"><span class="pill">Category: Senior</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: CDI-SR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="cinematic-super" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div><strong>Cinematic Dance (Ind.) • Super Senior</strong>
+            <div class="meta"><span class="pill">Category: Super Senior</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: CDI-SSR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Notes]</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       EVENT: LIGHT MUSIC (INDIVIDUAL)
+  ========================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3 id="event-lightmusic" class="anchor-target">Light Music (Individual)</h3>
+          <p>Update winners and runner-ups per category.</p>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="event-nav">
+        <a href="#lightmusic-junior">Junior</a>
+        <a href="#lightmusic-senior">Senior</a>
+        <a href="#lightmusic-super">Super Senior</a>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="lightmusic-junior" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div><strong>Light Music (Ind.) • Junior</strong>
+            <div class="meta"><span class="pill">Category: Junior</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: LM-JR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="lightmusic-senior" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div><strong>Light Music (Ind.) • Senior</strong>
+            <div class="meta"><span class="pill">Category: Senior</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: LM-SR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="lightmusic-super" class="result-wrap anchor-target">
+        <div class="result-top">
+          <div><strong>Light Music (Ind.) • Super Senior</strong>
+            <div class="meta"><span class="pill">Category: Super Senior</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: LM-SSR</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Song / Notes]</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Add remaining events using the same pattern -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3 id="event-filmsong" class="anchor-target">Film Song with Karaoke</h3>
+          <p>Duplicate this block for any additional categories you need.</p>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="result-wrap">
+        <div class="result-top">
+          <div><strong>Film Song with Karaoke • (Category)</strong>
+            <div class="meta"><span class="pill">Example placeholder</span></div>
+          </div>
+          <div class="meta"><span class="pill">Result ID: FSK-XX</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Details]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Details]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Details]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="section-head">
+        <div>
+          <h3 id="event-keyboard" class="anchor-target">Electronic Keyboard</h3>
+          <p>Same structure – you can add Junior/Senior sections if needed.</p>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="result-wrap">
+        <div class="result-top">
+          <div><strong>Electronic Keyboard • (Category)</strong></div>
+          <div class="meta"><span class="pill">Result ID: EK-XX</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Details]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Details]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Details]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="section-head">
+        <div>
+          <h3 id="event-fancydress" class="anchor-target">Fancy Dress</h3>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="result-wrap">
+        <div class="result-top">
+          <div><strong>Fancy Dress • (Category)</strong></div>
+          <div class="meta"><span class="pill">Result ID: FD-XX</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Character / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Character / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Character / Notes]</p></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="section-head">
+        <div>
+          <h3 id="event-painting" class="anchor-target">Painting</h3>
+        </div>
+        <a class="btn" href="#top">Top ↑</a>
+      </div>
+
+      <div class="result-wrap">
+        <div class="result-top">
+          <div><strong>Painting • (Category)</strong></div>
+          <div class="meta"><span class="pill">Result ID: PT-XX</span></div>
+        </div>
+        <div class="cat-grid">
+          <div class="place winner"><h4>Winner</h4><p class="name">[Name]</p><p class="details">[Theme / Notes]</p></div>
+          <div class="place"><h4>1st Runner-up</h4><p class="name">[Name]</p><p class="details">[Theme / Notes]</p></div>
+          <div class="place"><h4>2nd Runner-up</h4><p class="name">[Name]</p><p class="details">[Theme / Notes]</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Tip: Change the timestamp in the header <code>Last Updated</code> whenever you publish new results.
+      Add or remove event links in the <code>Events</code> dropdown by editing the anchor targets.
+    </div>
+  </footer>
+</body>
+</html>
